@@ -298,7 +298,7 @@ const chips=`<div class="pf" style="margin:0 0 10px"><span class="lgi"><i style=
 return`<div class="vis"><div class="vdn">${donut}<div class="vlg">${legend}</div></div><div class="vcb">${chips}${combo}</div></div>`}
 const anPT={month:'Tháng',week:'Tuần',day:'Ngày'},anPt=x=>x.ptype||'day',anRK={month:0,week:1,day:2};
 const anWk=d=>{const x=new Date(d+'T00:00');x.setDate(x.getDate()-((x.getDay()+6)%7));return iso(x)},anAddD=(d,n)=>{const x=new Date(d+'T00:00');x.setDate(x.getDate()+n);return iso(x)},anMoEnd=m=>{const p=m.split('-').map(Number);return iso(new Date(p[0],p[1],0))};
-const ANTF=['M1','M5','M15','M30','H1','H4','D'],anTf=(x,k)=>((LG.tfd||{})[x]||[]);const anTr=x=>x.trades||[],anParent=x=>LGD.ana.find(z=>z.id==x.pid),anPhd=x=>`${esc(x.bias)} · Key level ${esc(x.lv||'—')} · Kịch bản ${esc(x.plan||'—')} · Huỷ: ${esc(x.inv||'—')}`;
+const ANTF=['M1','M5','M15','M30','H1','H4','D1'],anTf=(x,k)=>((LG.tfd||{})[x]||[]);const anTr=x=>x.trades||[],anParent=x=>LGD.ana.find(z=>z.id==x.pid),anPhd=x=>`${esc(x.bias)} · Key level ${esc(x.lv||'—')} · Kịch bản ${esc(x.plan||'—')} · Huỷ: ${esc(x.inv||'—')}`;
 const anRange=x=>x.de&&x.de!=x.d?fl(x.d)+' – '+fl(x.de):fl(x.d);
 function anDonut(parts,center,sub){const tot=sm2(parts,p=>p[1]),R=54,C=2*Math.PI*R;let off=0,arcs='';
 if(tot){parts.forEach(([l,n,col])=>{if(!n)return;const d=n/tot*C;arcs+=`<circle r="${R}" cx="70" cy="70" fill="none" stroke="var(--${col})" stroke-width="16" stroke-dasharray="${d} ${C-d}" stroke-dashoffset="${-off}" transform="rotate(-90 70 70)"><title>${l}: ${n}</title></circle>`;off+=d})}
